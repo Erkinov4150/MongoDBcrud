@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users CRUD</title>
+
+  <!-- Axios CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+
+</head>
+<body>
+
+  <h1>User CRUD</h1>
+
+  <h3>Yangi user qo'shish</h3>
+  <input type="text" id="name" placeholder="Ism">
+  <input type="number" id="age" placeholder="Yosh">
+  <button onclick="createUser()">Qo'shish</button>
+
+  <h3>Barcha userlar</h3>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Age</th><th>Action</th></tr>
+    </thead>
+    <tbody id="user-body"></tbody>
+  </table>
+
+<script>
+  const API_URL = "http://localhost:3000/users";
+
+  // READ – Barchasini yuklash
+  async function loadUsers() {
+    const res = await axios.get("http://localhost:3000/users/all");
+    const users = res.data.data;
+    console.log(users);
+    const body = document.getElementById("user-body");
+    body.innerHTML = "";
+
+    users.forEach(u => {
+      body.innerHTML += `
+        <tr>
+          
+          <td><input value="${u.name}" id="name-${u._id}"></td>
+          <td><input value="${u.age}" id="age-${u._id}"></td>
+          <td>
+            <button onclick="updateUser('${u._id}')">Save</button>
+            <button onclick="deleteUser('${u._id}')">Delete</button>
+          </td>
+        </tr>`;
+    });
+  }
+
+  // CREATE – Yangi user
+  async function createUser() {
+    const name = document.getElementById("name").value;
+    const age = document.getElementById("age").value;
+
+    if (!name || !age) return alert("Hamma maydonni to'ldiring!");
+
+    await axios.post("http://localhost:3000/users/one", { name, age });
+    document.getElementById("name").value = "";
+    document.getElementById("age").value = "";
+    loadUsers();
+  }
+
+  // UPDATE – Tahrirlash
+  async function updateUser(id) {
+    const name = document.getElementById(`name-${id}`).value;
+    const age = document.getElementById(`age-${id}`).value;
+
+    await axios.put(`http://localhost:3000/users/one/${id}`, { name, age });
+    loadUsers();
+  }
+
+  // DELETE – O‘chirish
+  async function deleteUser(id) {
+    console.log(id);
+    
+    await axios.delete(`http://localhost:3000/users/one/${id}`);
+    loadUsers();
+  }
+
+  loadUsers();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+  
+    body { font-family: sans-serif; padding: 20px; }
+    table, td, th { border: 1px solid #333; border-collapse: collapse; padding: 6px; }
+    table { margin-top: 20px; width: 650px; }
+    input { margin: 4px 0; padding: 6px; width: 200px; }
+    button { margin-left: 6px; padding: 4px 10px; }
+  
